@@ -76,11 +76,14 @@ def interroga_tassello(x0, y0):
     for tentativo in range(3):
         try:
             with urllib.request.urlopen(url, timeout=180) as r:
-                return json.load(r).get("features", [])
+                features = json.load(r)["features"]
+                if not isinstance(features, list):
+                    raise ValueError("Risposta GeoJSON non valida")
+                return features
         except Exception as e:
             print(f"  errore ({e}), riprovo...")
             time.sleep(3 * (tentativo + 1))
-    return []
+    raise RuntimeError(f"Tassello {x0},{y0} non disponibile, censimento non aggiornato")
 
 
 def main():
@@ -108,7 +111,11 @@ def main():
             time.sleep(PAUSA)
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps({"type": "FeatureCollection", "features": list(alberi.values())}, ensure_ascii=False))
+    if not alberi:
+        raise ValueError("Censimento vuoto")
+    temporaneo = OUT.with_suffix(".tmp")
+    temporaneo.write_text(json.dumps({"type": "FeatureCollection", "features": list(alberi.values())}, ensure_ascii=False))
+    temporaneo.replace(OUT)
     print(f"Salvati {len(alberi)} alberi in {OUT}")
 
 
