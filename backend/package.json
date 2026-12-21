@@ -13,9 +13,9 @@
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "express": "^5.1.0",
+    "fast-xml-parser": "^5.11.2",
     "mongoose": "^8.9.3",
-    "node-cron": "^3.0.3",
-    "fast-xml-parser": "5.11.2"
+    "node-cron": "^3.0.3"
   },
   "devDependencies": {
     "jest": "^29.7.0",

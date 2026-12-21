@@ -20,5 +20,6 @@ const meteoSchema = new Schema(
 );
 
 meteoSchema.index({ tipo: 1, istante: -1 });
+meteoSchema.index({ tipo: 1, stazione: 1, istante: 1 }, { unique: true });
 
 export default mongoose.model('Meteo', meteoSchema);
