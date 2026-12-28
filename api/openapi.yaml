@@ -60,6 +60,7 @@ paths:
         '201': { description: Profilo creato in stato in_attesa }
         '400': { $ref: '#/components/responses/BadRequest' }
         '409': { description: Email già registrata }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
   /auth/confirm:
     post:
       tags: [auth]
@@ -78,6 +79,7 @@ paths:
       responses:
         '200': { description: Profilo attivo }
         '400': { description: Token non valido o scaduto }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
   /auth/login:
     post:
       tags: [auth]
@@ -101,7 +103,10 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/AuthToken' }
+        '400': { $ref: '#/components/responses/BadRequest' }
         '401': { description: Credenziali non valide (messaggio generico) }
+        '403': { description: Credenziali corrette ma email non ancora confermata }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
 
   /alberi:
     get:
@@ -524,6 +529,10 @@ paths:
                 ruolo: { type: string, enum: [cittadino, tecnico, pianificatore, amministratore] }
       responses:
         '200': { description: Ruolo aggiornato }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
         '409': { description: Ultimo amministratore (BR19) }
 
   /dati/importazioni:
@@ -571,6 +580,7 @@ components:
     Unauthorized: { description: Token mancante o non valido }
     Forbidden: { description: Ruolo non autorizzato }
     NotFound: { description: Risorsa non trovata }
+    TooManyRequests: { description: Troppe richieste dallo stesso IP (10 al minuto) }
   schemas:
     Errore:
       type: object
@@ -584,8 +594,8 @@ components:
       properties:
         email: { type: string, format: email }
         password: { type: string, minLength: 10 }
-        nome: { type: string }
-        cognome: { type: string }
+        nome: { type: string, pattern: '\S' }
+        cognome: { type: string, pattern: '\S' }
         privacyAccettata: { type: boolean, enum: [true] }
     AuthToken:
       type: object
