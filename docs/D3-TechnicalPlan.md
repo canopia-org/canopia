@@ -96,7 +96,7 @@ Traduzione del modello del dominio del D2 (sez. 2.1) in collezioni MongoDB. Le r
 | `meteo` | istante, tipo, temperatura, umidita, pioggia, fonte, stazione | `{tipo, istante}` |
 | `segnalazioni` | autoreId, testo, foto[], posizione, alberoId, categoria, priorita, proposta {categoria, priorita, alberoId, confidenza}, confermata, stato, collegataA, storicoStati[] | `posizione` 2dsphere, `{alberoId, categoria, stato}` |
 | `scenari` | pianificatoreId, nome, area (Polygon), alberiVirtuali[], alberiRimossi[], risultati, creatoIl | `pianificatoreId` |
-| `utenti` | email, hashPassword (argon2id, ADR-12), nome, cognome, ruolo, stato, tokenConferma | `email` unico |
+| `utenti` | email, hashPassword (argon2id, ADR-12), nome, cognome, ruolo, stato, tokenConferma (impronta SHA-256), scadenzaConferma | `email` unico |
 | `adozioni` | utenteId, alberoId, dataInizio, attiva, ultimoAvviso | `{utenteId, attiva}`, `{alberoId, attiva}` |
 | `notifiche` | utenteId, tipo, testo, letta, creataIl | `{utenteId, letta}` |
 | `snapshotBenefici` | area, anno, indicatori, modelloVersione | `{area, anno}` unico |

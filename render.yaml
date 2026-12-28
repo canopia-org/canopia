@@ -18,6 +18,12 @@ services:
         generateValue: true
       - key: CORS_ORIGIN
         value: https://canopia-org.github.io
+      - key: FRONTEND_URL
+        value: https://canopia-org.github.io/canopia
+      - key: SMTP_URL
+        sync: false
+      - key: EMAIL_MITTENTE
+        sync: false
   - type: worker
     name: canopia-worker
     runtime: node

@@ -25,7 +25,9 @@ const utenteSchema = new Schema(
       default: 'in_attesa',
       required: true,
     },
+    // Impronta SHA-256 del token inviato per email
     tokenConferma: { type: String, default: null },
+    scadenzaConferma: { type: Date, default: null },
   },
   { collection: 'utenti', timestamps: true },
 );
