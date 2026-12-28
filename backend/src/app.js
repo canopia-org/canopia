@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import config from './config/index.js';
+import alberi from './routes/alberi.js';
 import auth from './routes/auth.js';
 import health from './routes/health.js';
 import utenti from './routes/utenti.js';
@@ -19,6 +20,7 @@ app.use(validaRichieste);
 
 app.use('/api/v1/health', health);
 app.use('/api/v1/auth', auth);
+app.use('/api/v1/alberi', alberi);
 app.use('/api/v1/utenti', utenti);
 
 app.use(notFound);
