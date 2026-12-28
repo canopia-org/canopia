@@ -14,5 +14,10 @@
   },
   "annaffiature": { "intervalloMinOreCittadino": 12 },
   "adozioni": { "maxAttivePerUtente": 5, "sogliaAvviso": 70, "intervalloAvvisiOre": 24 },
-  "meteo": { "intervalloAggiornamentoOre": 3, "avvisoDatiVecchiOre": 6 }
+  "meteo": {
+    "intervalloAggiornamentoOre": 3,
+    "avvisoDatiVecchiOre": 6,
+    "ritentativi": 3,
+    "attesaMinuti": 15
+  }
 }

@@ -17,6 +17,7 @@
     "express-openapi-validator": "^5.9.2",
     "express-rate-limit": "^8.7.6",
     "jsonwebtoken": "^9.0.3",
+    "fast-xml-parser": "^5.11.2",
     "mongoose": "^8.9.3",
     "node-cron": "^3.0.3",
     "nodemailer": "^11.4.1"
