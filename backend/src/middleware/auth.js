@@ -14,6 +14,12 @@ export function autentica(req, res, next) {
   next();
 }
 
+/** Per le rotte pubbliche con dati in più per alcuni ruoli: un token errato resta un errore. */
+export function autenticaSePresente(req, res, next) {
+  if (req.get('Authorization')) autentica(req, res, next);
+  else next();
+}
+
 /** Da usare dopo `autentica`: matrice dei permessi del D2 (F10). */
 export const richiediRuolo =
   (...ruoli) =>

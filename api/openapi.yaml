@@ -119,6 +119,7 @@ paths:
         - {
             name: bbox,
             in: query,
+            allowReserved: true,
             schema: { type: string },
             description: 'minLon,minLat,maxLon,maxLat',
           }
@@ -128,8 +129,13 @@ paths:
         - { name: tipologiaArea, in: query, schema: { type: string } }
         - { name: altezzaMin, in: query, schema: { type: number } }
         - { name: altezzaMax, in: query, schema: { type: number } }
+        - { name: diametroTroncoMin, in: query, schema: { type: number }, description: cm }
+        - { name: diametroTroncoMax, in: query, schema: { type: number }, description: cm }
         - { name: annoImpiantoMin, in: query, schema: { type: integer } }
-        - { name: ggSenzaAcquaMin, in: query, schema: { type: integer } }
+        - name: ggSenzaAcquaMin
+          in: query
+          description: Include gli alberi senza annaffiature registrate
+          schema: { type: integer, minimum: 0, maximum: 36500 }
         - {
             name: stato,
             in: query,
@@ -147,6 +153,9 @@ paths:
                 properties:
                   totale: { type: integer }
                   items: { type: array, items: { $ref: '#/components/schemas/AlberoSintesi' } }
+                  messaggio: { type: string, description: presente se non ci sono risultati }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
   /alberi/interroga:
     post:
@@ -184,6 +193,7 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/AlberoDettaglio' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
         '404': { $ref: '#/components/responses/NotFound' }
   /alberi/{codice}/interventi:
     get:
@@ -568,7 +578,8 @@ components:
   parameters:
     codice: { name: codice, in: path, required: true, schema: { type: string } }
     id: { name: id, in: path, required: true, schema: { type: string } }
-    page: { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+    page:
+      { name: page, in: query, schema: { type: integer, minimum: 1, maximum: 100000, default: 1 } }
     limit:
       { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 500, default: 50 } }
   responses:
